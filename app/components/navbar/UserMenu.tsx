@@ -9,6 +9,7 @@ import useLoginModal from "@/app/Hooks/useLoginModal";
 import { User } from "@/app/generated/prisma/client";
 import { signOut } from "next-auth/react";
 import useRentModal from "@/app/Hooks/useRentModal";
+import { useRouter } from "next/navigation";
 
 interface UserMenuProps { 
   currentUser: User | null;
@@ -22,6 +23,7 @@ export function UserMenu({
   const registerModal = useRegisterModal();
   const loginModal = useLoginModal();
   const rentModal = useRentModal();
+  const router = useRouter();
 
   function toggleOpen() {
     setIsOpen((prev) => !prev);
@@ -89,7 +91,7 @@ export function UserMenu({
           <div className="flex flex-col cursor-pointer">
             {currentUser ? (
               <>
-                <MenuItem onClick={() => {}} label="My trips" />
+                <MenuItem onClick={() => router.push('/trips')} label="My trips" />
                 <MenuItem onClick={() => {}} label="My favorites" />
                 <MenuItem onClick={() => {}} label="My reservations" />
                 <MenuItem onClick={() => {}} label="My properties" />
