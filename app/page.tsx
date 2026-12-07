@@ -1,15 +1,21 @@
 import Container from "./components/Container";
 import EmptyState from "./components/EmptyState";
-import getListings from "./actions/getListings";
+import getListings, { IListingsParams } from "./actions/getListings";
 import ListingCard from "./components/Listings/ListingCard";
 import getCurrentUser from "./actions/getCurrentUser";
 
 // Without this line of code, the expression 'const listings = await getListings();' is impossible here.
 export const instant = false;
 
-export default async function Home() {
-  
-  const listings = await getListings();
+type SearchParams = Promise<{[key: string]: IListingsParams}>
+
+export default async function Home(props: {
+  searchParams: SearchParams
+}) {
+
+  const params = await props.searchParams;
+
+  const listings = await getListings(params);
   const currentUser = await getCurrentUser();
 
 
