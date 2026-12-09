@@ -6,6 +6,8 @@ import RegisterModal from "./components/Modals/RegisterModal";
 import { Toaster } from "react-hot-toast";
 import LoginModal from "./components/Modals/LoginModal";
 import RentModal from "./components/Modals/RentModal";
+import SearchModal from "./components/Modals/SearchModal";
+import { Suspense } from "react";
 
 const fontNunito = Nunito({subsets: ['latin']});
 
@@ -22,6 +24,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className={`${fontNunito.className} min-h-full flex flex-col`}>
         <Toaster />
+        <Suspense>
+          <SearchModal />
+        </Suspense>
         <RegisterModal />
         <LoginModal />
         <RentModal />
