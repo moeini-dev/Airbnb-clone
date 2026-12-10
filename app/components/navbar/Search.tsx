@@ -1,10 +1,57 @@
 'use client';
 
+import useCountries from "@/app/Hooks/useCountries";
 import useSearchModal from "@/app/Hooks/useSearchModal";
-import { BiSearch } from "react-icons/bi";
+import { differenceInDays } from "date-fns";
+import { useSearchParams } from "next/navigation";
+import { useMemo } from "react";
+import { BiLocationPlus, BiSearch } from "react-icons/bi";
 
 function Search() {
   const searchModal = useSearchModal();
+  const params = useSearchParams();
+  const {getByValue} = useCountries();
+
+  const locationValue = params?.get('locationValue');
+  const startDate = params?.get('startDate');
+  const endDate = params?.get('endDate');
+  const guestCount = params?.get('guestCount');
+
+  const locationLabel = useMemo(() => {
+    if(locationValue) {
+      return getByValue(locationValue as string)?.label
+    }
+    return 'Anywhere';
+  }, [locationValue, getByValue]);
+
+
+  const durationLabel = useMemo(() => {
+    if(startDate && endDate) {
+      const start = new Date(startDate);
+      const end = new Date(endDate);
+      let diff = differenceInDays(end, start);
+
+      if(diff === 0) {
+        diff = 1;
+      }
+
+      const diffString = (diff == 1 ? '1 Day' : `${diff} Days`);
+      
+      return diffString;
+    }
+    return 'Any Week';
+  }, [startDate, endDate]);
+
+
+  const guestLabel = useMemo(() => {
+    if(guestCount) {
+      const guestString = (Number(guestCount) == 1 ? '1 Guest' : `${guestCount} Guests`);
+      
+      return guestString;
+    }
+    return 'Add Guests';
+  }, [guestCount]);
+
   return (
     <div onClick={searchModal.onOpen} 
       className="
@@ -30,7 +77,7 @@ function Search() {
           font-semibold
           px-6
         ">
-          Anywhere
+          {locationLabel}
         </div>
         <div className="
           hidden
@@ -42,7 +89,7 @@ function Search() {
           flex-1
           text-center
         ">
-          Any Week
+          {durationLabel}
         </div>
         <div className="
           text-sm
@@ -54,7 +101,7 @@ function Search() {
           items-center
           gap-3
         ">
-          <div className="hidden sm:block">Add Guests</div>
+          <div className="hidden sm:block">{guestLabel}</div>
           <div className="
             p-2
             bg-rose-500
