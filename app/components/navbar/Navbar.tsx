@@ -20,6 +20,22 @@ function UserMenuFallback() {
   );
 }
 
+function SearchBarFallback() {
+  return(
+    <div
+      className="
+        h-12
+        w-5/6
+        md:w-3/6
+        lg:w-2/6
+        py-2
+        rounded-full
+        bg-gray-100
+        animate-pulse
+    "></div>
+  )
+}
+
 console.log('Navbar rendered again');
 
 export async function Navbar() {
@@ -39,7 +55,9 @@ export async function Navbar() {
           "
           >
             <Logo />
-            <Search />
+            <Suspense fallback={<SearchBarFallback />}>
+              <Search />
+            </Suspense>
             <Suspense fallback={<UserMenuFallback />}>
               <UserMenuHelper />
             </Suspense>
