@@ -6,7 +6,11 @@
 
 I started this project to learn even more about complex React structures and Next.js features.
 
-<video src="public\mdVideo\PropertyPageDesign.mp4" style="border-radius:5px; width:100%; max-width:960px;" muted autoplay loop></video>
+
+
+https://github.com/user-attachments/assets/1d40c884-cdf2-4526-85b4-cce41168205c
+
+
 
 This project made me step out of my comfort zone and try new features of Next 16.\
 Also this is the first real-world class project that I utilized **TypeScript**.
