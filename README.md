@@ -7,9 +7,7 @@
 I started this project to learn even more about complex React structures and Next.js features.
 
 
-
-https://github.com/user-attachments/assets/1d40c884-cdf2-4526-85b4-cce41168205c
-
+![Propery page design](public/mdVideo/PropertyPageDesign.gif)
 
 
 This project made me step out of my comfort zone and try new features of Next 16.\
